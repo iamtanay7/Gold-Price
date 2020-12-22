@@ -10,17 +10,15 @@ document.addEventListener('DOMContentLoaded', ()=>{
         <p>Today's Hold: ${todayHold}</p>
         <p>Today's Buy: ${todayBuy}</p>
         `
-        document.querySelector("#goldForm").onsubmit=myfunc
+        document.querySelector("#goldForm").onsubmit=()=>{
+            currentPrice = document.querySelector("#currentPrice").value;
+            if(currentPrice<=0){
+                alert("Negative numbers not allowed")
+            }
+            status = ((currentPrice-todayBuy)/(todaySell-todayBuy))*100; 
+            document.querySelector("#status").innerHTML=`
+            <p>CurrentStatus: ${status}%</p>
+            `
+        }
     }
 )
-
-function myfunc(){
-    currentPrice = document.querySelector("#currentPrice").value;
-    if(currentPrice<=0){
-        alert("Negative numbers not allowed")
-    }
-    status = ((currentPrice-todayBuy)/(todaySell-todayBuy))*100; 
-    document.querySelector("#status").innerHTML=`
-    <p>CurrentStatus: ${status}%</p>
-    `
-}
