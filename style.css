@@ -1,0 +1,46 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f4f6f7;
+  color: #192938;
+  font: 16px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1020px; padding: clamp(24px, 8vw, 96px) 16px; margin: auto }
+header, h2, .field, .result { display: flex; align-items: center; gap: 12px }
+header, .result { justify-content: space-between; flex-wrap: wrap }
+header { margin-bottom: 24px; gap: 4px }
+h1, h2, h3 { margin: 0 }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.04em }
+time, dt, details, h3 { color: #536476 }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 405px), 1fr)); gap: 20px; align-items: start }
+section {
+  --ink: #08685f;
+  --tint: #e6f6f2;
+  background: white;
+  border: 1px solid #dde4e9;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 30px);
+  box-shadow: 0 4px 12px #19293806;
+}
+.gold { --ink: #895407; --tint: #fff4db }
+svg { width: 44px; padding: 9px; border-radius: 13px; background: var(--tint); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; fill: none }
+h2 { font-size: 22px }
+h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-top: 24px }
+dl { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e7eb }
+dl div { flex: 1 }
+dt, label, .result, details { font-size: 14px }
+dd { margin: 3px 0 0; font-weight: 650; letter-spacing: -.03em; font-size: clamp(16px, 4.6vw, 20px) }
+label, .result { font-weight: 600 }
+.field { margin: 7px 0 16px; padding: 12px 14px; border: 1px solid #abbac6; border-radius: 10px }
+.field:focus-within { outline: 2px solid var(--ink) }
+input { font: inherit; color: inherit; border: none; outline: none; padding: 0; min-width: 0; flex: 1 }
+.result { background: var(--tint); color: var(--ink); padding: 14px; border-radius: 10px; gap: 4px }
+output { font-size: 23px; font-weight: 700; overflow-wrap: anywhere }
+output.error { font-size: 14px; color: #a32c21 }
+details { margin-top: 20px }
+summary { cursor: pointer }
+@media(max-width: 420px) {
+  .gold dd { font-size: 15px }
+  dl { gap: 6px }
+}

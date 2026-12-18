@@ -1,18 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="gold.js"></script>
-    <title>Gold price indicator</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price comparison · NIFTYBEES &amp; Gold</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gold.js"></script>
 </head>
 <body>
-    <form id="goldForm" action="#">
-        <input type="text" id="currentPrice" placeholder="Enter current price" autofocus>
-        <input type="submit" value="Go">
-        <div id="output">
-        </div>
-        <div id="status"></div>
-    </form>
+<main>
+  <header>
+    <h1>Price comparison</h1>
+    <time id="today"></time>
+  </header>
+  <div class="cards">
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-10m-6 0h6v6M3 21h18"/></svg>NIFTYBEES</h2>
+      <h3>Today's projections</h3>
+      <dl>
+        <div><dt>Low</dt><dd id="low"></dd></div>
+        <div><dt>High</dt><dd id="high"></dd></div>
+      </dl>
+      <label for="nifty">Actual NIFTYBEES price</label>
+      <div class="field">₹<input id="nifty" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+      <div class="result">Actual as % of low <output for="nifty" id="ratio">—</output></div>
+      <details>
+        <summary>How it's calculated</summary>
+        <p>Both prices grow at 10% per year. The low starts at ₹258.44 on 17 Feb 2025 and the high at ₹292.50 on 23 Sep 2024.</p>
+        <p>Projected price = starting price × 1.10<sup>(days elapsed / 365.25)</sup></p>
+        <p>Actual price ÷ unrounded projected low × 100. At 100%, the price equals the low.</p>
+      </details>
+    </section>
+    <section class="gold">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11l2-6h6l2 6zM2 19l2-6h6l2 6zm10 0l2-6h6l2 6z"/></svg>Gold</h2>
+      <h3>Today's projections</h3>
+      <dl>
+        <div><dt>Buy</dt><dd id="buy"></dd></div>
+        <div><dt>Hold</dt><dd id="hold"></dd></div>
+        <div><dt>Sell</dt><dd id="sell"></dd></div>
+      </dl>
+      <label for="currentPrice">Actual gold price</label>
+      <div class="field">₹<input id="currentPrice" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+      <div class="result">Buy to sell position <output for="currentPrice" id="status">—</output></div>
+      <details>
+        <summary>How it's calculated</summary>
+        <p>Starting at ₹506 on 30 Jul 1974, the buy, hold and sell prices grow at 9.94%, 10.50% and 11.20% per year respectively.</p>
+        <p>(Actual − buy) ÷ (sell − buy) × 100. The buy price is 0% and the sell price is 100%. Values can fall outside this range.</p>
+      </details>
+    </section>
+  </div>
+</main>
 </body>
 </html>
